@@ -23,6 +23,7 @@ const adoptedCount = document.querySelector ("#adopted-count");
 console.log(typeof cardsContainer);
 console.log(typeof adoptedCount);
 
+updateAdoptedCount ();
 
 function createCard (cat) {
   const card = document.createElement ("figure");
@@ -55,11 +56,14 @@ function createCard (cat) {
   cardButton.classList.add ("card-button");
   cardButton.textContent = "Adopter";
   cardBody.appendChild (cardButton);
-  cardButton.addEventListener ("click", (cat) => {
+
+  cardButton.addEventListener ("click", () => {
     cat.isAdopted = true; 
     cardButton.classList.add ("adopted");
     cardButton.textContent = "Adopté ✓";
     cardButton.disabled = true;
+
+    updateAdoptedCount ();
   })
 
   return card;
@@ -71,8 +75,22 @@ cats.forEach(cat => {
   // cardsContainer.appendChild (createCard (cat));
 });
 
+// function updateAdoptedCount () {
+//   const adoptedCats = cats.filter ((cat) => cat.isAdopted);
+//   const adoptedCount = adoptedCats.length; 
+//   adoptedCats.length <= 1 ? adoptedCats.textContent = `${adoptedCats.length} chat adopté` : adoptedCats.textContent = `${adoptedCats.length} chats adoptés`;
+//   return adoptedCount;
+// }
 
+function updateAdoptedCount () {
+  const adoptedCats = cats.filter((cat) => cat.isAdopted);
 
+  adoptedCount.textContent = adoptedCats.length > 1 ? `${adoptedCats.length} chats adoptés` : `${adoptedCats.length} chat adopté`;
+
+  console.log(adoptedCats)
+  return adoptedCount;
+}
+ 
 
 
 
