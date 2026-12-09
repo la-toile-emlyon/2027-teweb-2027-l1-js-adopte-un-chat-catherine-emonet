@@ -36,6 +36,21 @@ function createCard (cat) {
 
   card.appendChild(cardImg);
 
+  const cardBody = document.createElement ("figcaption");
+  cardBody.classList.add ("card-body");
+  card.appendChild (cardBody);
+
+  const title = document.createElement ("h2");
+  title.classList.add ("card-title");
+  title.textContent = cat.name;
+  cardBody.appendChild (title);
+
+  const age = document.createElement ("p");
+  cardBody.appendChild (age);
+  age.classList.add ("card-age");
+  age.textContent = cat.age <=1 ? `${cat.age} an` : `${cat.age} ans`;
+  cardBody.appendChild (age);
+
   return card;
 }
 
