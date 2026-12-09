@@ -14,3 +14,35 @@ const cats = [
 ];
 
 // Écris ton code sous cette ligne
+
+console.log(`${cats.length} chats à adopter`);
+
+const cardsContainer = document.querySelector (".cards");
+const adoptedCount = document.querySelector ("#adopted-count");
+
+console.log(typeof cardsContainer);
+console.log(typeof adoptedCount);
+
+
+function createCard (cat) {
+  const card = document.createElement ("figure");
+  card.classList.add ("card");
+
+  const cardImg = document.createElement ("img");
+  cardImg.classList.add ("card-img");
+  
+  cardImg.src = cat.picture;
+  cardImg.alt = cat.name;
+
+  card.appendChild(cardImg);
+
+  return card;
+}
+
+cardsContainer.appendChild(createCard(cats[0]));
+
+
+
+
+
+
