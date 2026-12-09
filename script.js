@@ -51,6 +51,11 @@ function createCard (cat) {
   age.textContent = cat.age <=1 ? `${cat.age} an` : `${cat.age} ans`;
   cardBody.appendChild (age);
 
+  const cardButton = document.createElement ("button");
+  cardButton.classList.add ("card-button");
+  cardButton.textContent = "Adopter";
+  cardBody.appendChild (cardButton);
+
   return card;
 }
 
