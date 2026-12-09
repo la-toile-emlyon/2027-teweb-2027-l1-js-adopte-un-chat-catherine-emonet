@@ -59,7 +59,11 @@ function createCard (cat) {
   return card;
 }
 
-cardsContainer.appendChild(createCard(cats[0]));
+cats.forEach(cat => {
+  const card = createCard (cat);
+  cardsContainer.appendChild (card);
+  // cardsContainer.appendChild (createCard (cat));
+});
 
 
 
