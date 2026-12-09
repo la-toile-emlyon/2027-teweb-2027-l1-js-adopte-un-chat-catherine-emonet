@@ -55,6 +55,12 @@ function createCard (cat) {
   cardButton.classList.add ("card-button");
   cardButton.textContent = "Adopter";
   cardBody.appendChild (cardButton);
+  cardButton.addEventListener ("click", (cat) => {
+    cat.isAdopted = true; 
+    cardButton.classList.add ("adopted");
+    cardButton.textContent = "Adopté ✓";
+    cardButton.disabled = true;
+  })
 
   return card;
 }
@@ -64,6 +70,7 @@ cats.forEach(cat => {
   cardsContainer.appendChild (card);
   // cardsContainer.appendChild (createCard (cat));
 });
+
 
 
 
